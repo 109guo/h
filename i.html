@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yi伴读</title>
-<link rel="icon" type="image/x-icon" href="./https://gitee.com/yhe3/yi/raw/master/w/he.ico">
-  <link rel="apple-touch-icon" href="https://gitee.com/yhe3/yi/raw/master/w/he.ico">
+    <link rel="icon" type="image/x-icon" href="https://gitee.com/yhe3/yi/raw/master/w/he.ico">
+    <link rel="apple-touch-icon" href="https://gitee.com/yhe3/yi/raw/master/w/he.ico">
     <!-- 引入Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入Font Awesome -->
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    
+
     <!-- 配置Tailwind自定义颜色和字体 -->
     <script>
         tailwind.config = {
@@ -31,7 +31,7 @@
             }
         }
     </script>
-    
+
     <style type="text/tailwindcss">
         @layer utilities {
             .content-auto {
@@ -43,17 +43,18 @@
             .skip-link {
                 @apply absolute top-0 left-0 -translate-y-full bg-primary text-white px-4 py-2 z-50 transition-transform duration-300 focus:translate-y-0;
             }
+            /* 满屏文字适配样式 */
             .article-prose {
-                @apply max-w-4xl mx-auto text-lg leading-relaxed;
+                @apply w-full max-w-none text-lg md:text-xl leading-relaxed;
             }
             .article-prose p {
                 @apply mb-6;
             }
             .article-prose h2 {
-                @apply text-2xl md:text-3xl font-bold mt-10 mb-6 text-primary;
+                @apply text-2xl md:text-4xl font-bold mt-10 mb-6 text-primary;
             }
             .article-prose h3 {
-                @apply text-xl md:text-2xl font-semibold mt-8 mb-4 text-primary/90;
+                @apply text-xl md:text-3xl font-semibold mt-8 mb-4 text-primary/90;
             }
             .article-prose blockquote {
                 @apply border-l-4 border-secondary pl-4 italic my-6 text-neutral/80;
@@ -67,20 +68,20 @@
             .font-mono-mode {
                 font-family: Courier New, monospace !important;
             }
-            /* 满屏文字适配样式 */
             .full-width-content {
                 @apply w-full max-w-none;
             }
         }
     </style>
 </head>
-<body class="bg-light text-neutral font-sans-mode">
+<body class="bg-light text-neutral font-sans-mode min-h-screen w-screen overflow-x-hidden">
+
     <!-- 无障碍跳转链接 -->
     <a href="#main-content" class="skip-link">跳转到主要内容</a>
 
-    <div>
-        <!-- 无障碍控制工具栏 -->
-        <div class="flex flex-wrap gap-2 md:gap-3 items-center justify-center p-4">
+    <!-- 无障碍控制工具栏：全宽、吸顶 -->
+    <div class="sticky top-0 z-30 w-full bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="flex flex-wrap gap-2 md:gap-3 items-center justify-center p-3 md:p-4 w-full">
             <div class="bg-gray-100 p-1 rounded-md flex">
                 <button id="font-decrease" class="p-2 rounded hover:bg-gray-200 focus-visible-outline" aria-label="减小字体">
                     <i class="fa fa-font" aria-hidden="true"></i> A-
@@ -92,7 +93,7 @@
                     <i class="fa fa-font" aria-hidden="true"></i> A+
                 </button>
             </div>
-            
+
             <div class="bg-gray-100 p-1 rounded-md flex">
                 <button id="font-sans" class="p-2 rounded hover:bg-gray-200 focus-visible-outline" aria-label="无衬线字体">
                     <i class="fa fa-font" aria-hidden="true"></i> 无衬线
@@ -104,28 +105,25 @@
                     <i class="fa fa-font" aria-hidden="true"></i> 等宽
                 </button>
             </div>
-            
+
             <button id="read-aloud" class="p-2 bg-gray-100 rounded hover:bg-gray-200 focus-visible-outline" aria-label="开始朗读文章">
                 <i class="fa fa-volume-up" aria-hidden="true"></i>
             </button>
-            
+
             <button id="stop-reading" class="p-2 bg-gray-100 rounded hover:bg-gray-200 focus-visible-outline hidden" aria-label="停止朗读">
                 <i class="fa fa-volume-off" aria-hidden="true"></i>
             </button>
         </div>
     </div>
 
-    <!-- 主要内容区域（满屏文字布局） -->
-    <main id="main-content" class="container mx-auto px-4 py-8 full-width-content" role="main">
-        <article class="bg-white rounded-lg shadow-sm p-6 md:p-10">
+    <!-- 主要内容区域：全屏满宽 -->
+    <main id="main-content" class="w-full max-w-none px-2 md:px-6 py-4 md:py-6 full-width-content" role="main">
+        <article class="bg-white rounded-none md:rounded-lg shadow-sm p-4 md:p-10 w-full min-h-[calc(100vh-5rem)]">
             <div id="article-content" class="article-prose">
-                
 
                 <h3>商业:如何强制储蓄？</h3>
-                    
+
                 <p>
-
-
 这个时代，人人都在谈理财谈抄底跑通货膨胀。想靠自己的聪明才智以及幸运加持狠狠割一波资本主义的韭菜。可对于普通人而言，唯独钱这件事，偏偏不是「理」出来的，更多可能是自己成为什么样的人后自然而然衍生的副产品。
 
 对于没怎么接触过股票原油动力煤的朋友们，其实就以现在银行理财给出来那三瓜两籽的收益率，只要能控制住不随便剁手，不随便买一堆没用的东西，已经算是理财了。
@@ -139,7 +137,6 @@
 收入切割：把收入切割成几个部分，不能动的钱无论如何也不能动
 
 独立预算：日常生活开销以「周维度」进行预算规划，有意识、有计划消费
-
 
 精简账户
 
@@ -155,7 +152,7 @@
 
 投资账户：利用支付宝理财，做一些基金定投
 
-信用账户：包括花呗、白条、信用卡等 
+信用账户：包括花呗、白条、信用卡等
 
 目前我用圈子账本进行记账，整体来说比较方便，能非常直观了解当前账户、借贷以及人情支出的情况。同时在这个层面上，为了减少管理难度，我一般不会在微信、支付宝上放置金额，偶尔会用它们处理与朋友的资金往来，但这部分的钱不会单独维护，会当成额外奖励。金额如果较大则会提取到日常账户中做生活开销。
 
@@ -208,9 +205,9 @@
 写在最后
 
 如果一个人还需要通过去西藏、去云南找自己，那离真正的自己还太远；如果一个人需要通过消费买买买找快乐，那多巴胺分泌结束的那刻，可能只会得到更多空虚。
+                </p>
 
-</p>
-   <h3>财富与货币的本质
+                <h3>财富与货币的本质
 • 财富 vs. 货币：Dalio 解释说，财富是人们感知到的资产价值（如股票、房产），而货币是用于结算交易的实际手段。当资产估值过高而实际货币供应不足时，就会产生泡沫。
 • 债务危机：他认为目前的法币系统本质上是基于债务的。当政府过度印钱导致债务规模远超生产力时，货币就会贬值，购买力随之下降。
 2. 投资逻辑与黄金的地位
@@ -231,8 +228,7 @@ Dalio 提出了理解世界的五个维度：
 5. 对印度与未来的展望
 • 看好印度：Dalio 认为印度正处于类似于几十年前中国经济腾飞的前夜，拥有极高的增长潜力，是目前全球最值得关注的市场之一。
 • AI 的影响：他预测 AI 将极大地改变生产力，但同时也可能加剧失业和贫富差距</h3>
-                    
-               
+
             </div>
         </article>
     </main>
@@ -246,10 +242,10 @@ Dalio 提出了理解世界的五个维度：
         document.addEventListener('DOMContentLoaded', function() {
             loadUserPreferences();
         });
-        
+
         // 字体大小调整功能
         let currentFontSize = 100; // 百分比
-        
+
         document.getElementById('font-increase').addEventListener('click', () => {
             if (currentFontSize < 160) {
                 currentFontSize += 10;
@@ -257,7 +253,7 @@ Dalio 提出了理解世界的五个维度：
                 announceChange(`字体已增大到${currentFontSize}%`);
             }
         });
-        
+
         document.getElementById('font-decrease').addEventListener('click', () => {
             if (currentFontSize > 70) {
                 currentFontSize -= 10;
@@ -265,58 +261,58 @@ Dalio 提出了理解世界的五个维度：
                 announceChange(`字体已减小到${currentFontSize}%`);
             }
         });
-        
+
         document.getElementById('font-reset').addEventListener('click', () => {
             currentFontSize = 100;
             applyFontSize();
             announceChange('字体大小已重置为默认值');
         });
-        
+
         function applyFontSize() {
             document.documentElement.style.fontSize = `${currentFontSize}%`;
             saveUserPreference('fontSize', currentFontSize);
         }
-        
+
         // 字体类型切换
         document.getElementById('font-sans').addEventListener('click', () => {
             setFontFamily('sans');
             announceChange('已切换为无衬线字体');
         });
-        
+
         document.getElementById('font-serif').addEventListener('click', () => {
             setFontFamily('serif');
             announceChange('已切换为衬线字体');
         });
-        
+
         document.getElementById('font-mono').addEventListener('click', () => {
             setFontFamily('mono');
             announceChange('已切换为等宽字体');
         });
-        
+
         function setFontFamily(type) {
             document.body.classList.remove('font-sans-mode', 'font-serif-mode', 'font-mono-mode');
             document.body.classList.add(`font-${type}-mode`);
             saveUserPreference('fontFamily', type);
         }
-        
+
         // 文本朗读功能
         let speechSynthesis = window.speechSynthesis;
         let currentUtterance = null;
         let isReading = false;
         let readingProgress = 0;
         let articleParagraphs = [];
-        
+
         document.getElementById('read-aloud').addEventListener('click', startReading);
         document.getElementById('stop-reading').addEventListener('click', stopReading);
-        
+
         function startReading() {
             articleParagraphs = Array.from(document.querySelectorAll('#article-content p, #article-content h2, #article-content h3'));
-            
+
             if (articleParagraphs.length === 0) {
                 announceChange('没有可朗读的内容');
                 return;
             }
-            
+
             stopReading();
             isReading = true;
             document.getElementById('read-aloud').classList.add('hidden');
@@ -324,29 +320,29 @@ Dalio 提出了理解世界的五个维度：
             readNextParagraph();
             announceChange('开始朗读文章内容');
         }
-        
+
         function readNextParagraph() {
             if (readingProgress >= articleParagraphs.length) {
                 stopReading();
                 announceChange('文章朗读已完成');
                 return;
             }
-            
+
             const paragraph = articleParagraphs[readingProgress];
             highlightReadingParagraph(readingProgress);
-            
+
             currentUtterance = new SpeechSynthesisUtterance(paragraph.textContent.trim());
             currentUtterance.lang = 'zh-CN';
             currentUtterance.rate = 0.9;
-            
+
             currentUtterance.onend = function() {
                 readingProgress++;
                 readNextParagraph();
             };
-            
+
             speechSynthesis.speak(currentUtterance);
         }
-        
+
         function highlightReadingParagraph(index) {
             articleParagraphs.forEach(p => p.classList.remove('bg-yellow-100'));
             if (index < articleParagraphs.length) {
@@ -354,7 +350,7 @@ Dalio 提出了理解世界的五个维度：
                 articleParagraphs[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
-        
+
         function stopReading() {
             if (isReading) {
                 speechSynthesis.cancel();
@@ -366,7 +362,7 @@ Dalio 提出了理解世界的五个维度：
                 announceChange('已停止朗读');
             }
         }
-        
+
         // 辅助函数：向屏幕阅读器发布通知
         function announceChange(message) {
             const announcer = document.getElementById('a11y-announcer');
@@ -375,23 +371,23 @@ Dalio 提出了理解世界的五个维度：
                 announcer.textContent = message;
             }, 100);
         }
-        
+
         // 保存用户偏好设置到localStorage
         function saveUserPreference(key, value) {
             const preferences = JSON.parse(localStorage.getItem('a11yPreferences') || '{}');
             preferences[key] = value;
             localStorage.setItem('a11yPreferences', JSON.stringify(preferences));
         }
-        
+
         // 加载用户偏好设置
         function loadUserPreferences() {
             const preferences = JSON.parse(localStorage.getItem('a11yPreferences') || '{}');
-            
+
             if (preferences.fontSize) {
                 currentFontSize = preferences.fontSize;
                 applyFontSize();
             }
-            
+
             if (preferences.fontFamily) {
                 setFontFamily(preferences.fontFamily);
             }
