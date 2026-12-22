@@ -6,14 +6,124 @@
     <title>2024Yi2025电费对比</title>
     <style>
         * {margin: 0;padding: 0;box-sizing: border-box;font-family: Arial, sans-serif;}
-        .container {max-width: 1000px;margin: 40px auto;padding: 0 20px;}
-        /* 极简图表容器 */
-        .chart-container {width: 100%;height: 400px;margin: 30px 0;}
-        table {width: 100%;border-collapse: collapse;margin-top: 20px;}
-        th, td {border: 1px solid #ddd;padding: 12px;text-align: center;}
-        th {background-color: #f5f5f5;color: #555;font-weight: normal;}
-        td {color: #333;}
-        tr:nth-child(even) td {background-color: #fafafa;}
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: #f7f8fa;
+        }
+        .container {
+            width: 100%;
+            max-width: none;
+            padding: 16px 24px 32px;
+        }
+        /* 满屏图表容器 */
+        .chart-container {
+            width: 100%;
+            height: calc(100vh - 340px);
+            min-height: 280px;
+            margin: 12px 0 20px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 14px 10px;
+            text-align: center;
+            font-size: 15px;
+        }
+        thead th {
+            background-color: #f5f5f5;
+            color: #555;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        thead th .total-num {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        td { color: #333; cursor: pointer; transition: background .15s; }
+        tbody tr:hover td { background-color: #eef6ff; }
+        tr:nth-child(even) td { background-color: #fafafa; }
+        tr:nth-child(even):hover td { background-color: #eef6ff; }
+
+        /* 弹窗样式 */
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+        .modal-mask.show { display: flex; }
+        .modal-box {
+            width: min(920px, 96vw);
+            max-height: 92vh;
+            overflow: auto;
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 22px 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            animation: pop .18s ease-out;
+        }
+        @keyframes pop {
+            from { transform: scale(.96); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .modal-title { font-size: 20px; font-weight: 700; color: #1f2937; }
+        .modal-close {
+            border: none;
+            background: #f3f4f6;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            color: #4b5563;
+            line-height: 1;
+        }
+        .modal-close:hover { background: #e5e7eb; }
+        .modal-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 10px 0 14px;
+        }
+        .stat-card {
+            flex: 1 1 150px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+        .stat-label { font-size: 12px; color: #6b7280; }
+        .stat-value { font-size: 20px; font-weight: 700; margin-top: 2px; color: #111827; }
+        .stat-value.up { color: #dc2626; }
+        .stat-value.down { color: #16a34a; }
+        .modal-chart-wrap {
+            height: 340px;
+            width: 100%;
+        }
     </style>
     <!-- 引入Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -28,7 +138,11 @@
         <!-- 原数据表格 -->
         <table id="electricityTable">
             <thead>
-                <tr><th>月份</th><th>去年（元）</th><th>2025（¥）</th></tr>
+                <tr>
+                    <th>月份</th>
+                    <th>去年（<span id="headerTotal1" class="total-num">0.0</span>元）</th>
+                    <th>2025（<span id="headerTotal2" class="total-num">0.0</span>¥）</th>
+                </tr>
             </thead>
             <tbody>
                 <tr><td>1月</td><td>166.73</td><td>160.98</td></tr>
@@ -44,14 +158,25 @@
                 <tr><td>11月</td><td>97.61</td><td>145.03</td></tr>
                 <tr><td>12月</td><td>163.54</td><td>139.29</td></tr>
             </tbody>
-            <tfoot>
-                <tr><th>总计</th><th id="totalYear1">0.0</th><th id="totalYear2">0.0</th></tr>
-            </tfoot>
         </table>
     </div>
 
+    <!-- 弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-head">
+                <div class="modal-title" id="modalTitle">月份对比</div>
+                <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+            </div>
+            <div class="modal-stats" id="modalStats"></div>
+            <div class="modal-chart-wrap">
+                <canvas id="modalChart"></canvas>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // 计算总计
+        // 计算总计并更新到表头
         function calculateTotals() {
             let total1 = 0, total2 = 0;
             const rows = document.querySelectorAll('#electricityTable tbody tr');
@@ -61,8 +186,8 @@
                 total1 += cell1;
                 total2 += cell2;
             });
-            document.getElementById('totalYear1').textContent = total1.toFixed(1);
-            document.getElementById('totalYear2').textContent = total2.toFixed(1);
+            document.getElementById('headerTotal1').textContent = total1.toFixed(1);
+            document.getElementById('headerTotal2').textContent = total2.toFixed(1);
             return {total1, total2, rows};
         }
 
@@ -73,14 +198,12 @@
             const lastYear = [];
             const thisYear = [];
 
-            // 提取表格数据
             rows.forEach(row => {
                 months.push(row.cells[0].textContent);
                 lastYear.push(parseFloat(row.cells[1].textContent));
                 thisYear.push(parseFloat(row.cells[2].textContent));
             });
 
-            // 创建图表
             const ctx = document.getElementById('electricityChart').getContext('2d');
             new Chart(ctx, {
                 type: 'bar',
@@ -106,13 +229,16 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    onClick: (evt, elements) => {
+                        if (elements && elements.length) {
+                            const idx = elements[0].index;
+                            openModal(idx);
+                        }
+                    },
                     plugins: {
                         legend: {
                             position: 'top',
-                            labels: {
-                                boxWidth: 12,
-                                font: {size: 12}
-                            }
+                            labels: { boxWidth: 12, font: {size: 12} }
                         },
                         tooltip: {
                             mode: 'index',
@@ -122,26 +248,122 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            grid: {
-                                color: '#f0f0f0'
-                            },
+                            grid: { color: '#f0f0f0' },
                             ticks: {
-                                callback: function(value) {
-                                    return value + ' 元';
-                                }
+                                callback: function(value) { return value + ' 元'; }
                             }
                         },
-                        x: {
-                            grid: {
-                                display: false
-                            }
-                        }
+                        x: { grid: { display: false } }
                     }
                 }
             });
+
+            // 表格行点击弹出对比
+            rows.forEach((row, idx) => {
+                row.style.cursor = 'pointer';
+                row.title = '点击查看该月图形对比';
+                row.addEventListener('click', () => openModal(idx));
+            });
         }
 
-        // 页面加载后执行
+        // 弹窗图表实例
+        let modalChartInstance = null;
+
+        function openModal(idx) {
+            const rows = document.querySelectorAll('#electricityTable tbody tr');
+            const row = rows[idx];
+            if (!row) return;
+            const month = row.cells[0].textContent;
+            const v1 = parseFloat(row.cells[1].textContent) || 0;
+            const v2 = parseFloat(row.cells[2].textContent) || 0;
+            const diff = v2 - v1;
+            const pct = v1 ? (diff / v1 * 100) : 0;
+
+            document.getElementById('modalTitle').textContent = `${month} 电费对比`;
+
+            const statsHtml = `
+                <div class="stat-card">
+                    <div class="stat-label">去年</div>
+                    <div class="stat-value">¥${v1.toFixed(2)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">2025年</div>
+                    <div class="stat-value">¥${v2.toFixed(2)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">差额（2025 - 去年）</div>
+                    <div class="stat-value ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">
+                        ${diff > 0 ? '+' : ''}¥${diff.toFixed(2)}
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">同比变化</div>
+                    <div class="stat-value ${pct > 0 ? 'up' : pct < 0 ? 'down' : ''}">
+                        ${pct > 0 ? '+' : ''}${pct.toFixed(1)}%
+                    </div>
+                </div>
+            `;
+            document.getElementById('modalStats').innerHTML = statsHtml;
+
+            if (modalChartInstance) {
+                modalChartInstance.destroy();
+                modalChartInstance = null;
+            }
+
+            const mctx = document.getElementById('modalChart').getContext('2d');
+            modalChartInstance = new Chart(mctx, {
+                type: 'bar',
+                data: {
+                    labels: [month],
+                    datasets: [
+                        {
+                            label: '去年',
+                            data: [v1],
+                            backgroundColor: '#e0e0e0',
+                            borderColor: '#9e9e9e',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '2025年',
+                            data: [v2],
+                            backgroundColor: '#2196f3',
+                            borderColor: '#1976d2',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { callbacks: { label: c => `${c.dataset.label}: ¥${c.parsed.y.toFixed(2)}` } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: v => v + ' 元' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            document.getElementById('modalMask').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modalMask').classList.remove('show');
+        }
+
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('modalMask').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
         document.addEventListener('DOMContentLoaded', initChart);
     </script>
 </body>
