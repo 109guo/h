@@ -96,41 +96,51 @@
     <script>
         // 书签数据
         const bookmarks = [
-            { name: "音乐qhe", url: "https://109guo.github.io/9guo/qhe.html", color: "primary", desc: "109guo" },
-            { name: "电费明细开支", url: "https://109guo.github.io/h/df.html", color: "blue-500", desc: "2025电费对比2024" },
-            { name: "答题", url: "https://109guo.github.io/guo/xuexi/Quiz.html", color: "blue-500", desc: "智能题库" },
-            { name: "计算", url: "https://109guo.github.io/h/yujs.html", color: "blue-500", desc: "语音计算器" },
-            { name: "书名txt", url: "https://h-9e.github.io/Book/txt.html", color: "dark", desc: "电脑本地文件txt格式" },
-            { name: "PC文件字搜索", url: "https://yi109he.github.io/1/", color: "dark", desc: "电脑本地文件夹里面文件文本搜索" },
-            { name: "文字模板", url: "https://109guo.github.io/8guo/md.html", color: "dark", desc: "参考文献模板" },
-            { name: "书名epub", url: "https://h-9e.github.io/Book/epub.html", color: "dark", desc: "电脑本地文件epub格式" },
-            { name: "书名PDF", url: "https://h-9e.github.io/Book/pdf.html", color: "dark", desc: "电脑本地文件pdf格式" },
-            { name: "书名azw3", url: "https://h-9e.github.io/Book/azw3.html", color: "dark", desc: "电脑本地文件3格式" },
-            { name: "数据分享he", url: "https://h-9e.github.io/he/he.html", color: "pink-500", desc: "h-9e年轻" },
-            { name: "音乐单首", url: "https://h-9e.github.io/music/geci.html", color: "pink-500", desc: "音乐歌词000" },
-            { name: "故事汇", url: "https://109guo.github.io/9guo/tgs.html", color: "blue-500", desc: "109guo听故事更新中tgs" },
-            { name: "怡❤️H", url: "http://qyih.ysepan.com/", color: "blue-400", desc: "私人定制网盘" },
-            { name: "音乐ihe", url: "https://109guo.github.io/9guo/ihe.html", color: "blue-500", desc: "109guo社区" },
-            { name: "guo还没有制作全", url: "https://109guo.github.io/9guo/guo.html", color: "blue-400", desc: "109guo商务" },
-            { name: "懿 官网", url: "http://wei1.ysepan.com/", color: "blue-500", desc: "私人定制网盘" },
-            { name: "book听言", url: "https://109guo.github.io/8guo/du.html", color: "blue-400", desc: "收集i言论" },
-            { name: "book听启", url: "https://109guo.github.io/8guo/q.html", color: "blue-500", desc: "感语录" },
-            { name: "文件数据库", url: "https://109guo.github.io/8guo/xz.html", color: "blue-400", desc: "在线文件 下载" },
-            { name: "book听", url: "https://109guo.github.io/h/i.html", color: "blue-500", desc: "超级阅读模式" },
+             { name: "音乐qhe", url: "https://109guo.github.io/9guo/qhe.html", color: "primary", desc: "109guo" },
             { name: "A图", url: "https://109guo.github.io/9guo/tu.html", color: "blue-400", desc: "图画展览馆" },
-            { name: "Book格mobi式", url: "https://109guo.github.io/h/bookmobi.html", color: "blue-500", desc: "找书名mobi类" },
             { name: "book阅读主页", url: "https://109guo.github.io/9guo/Search.html", color: "blue-400", desc: "在线看书多格式" },
-            { name: "音乐生日曲", url: "https://h-9e.github.io/music/Happy.html", color: "blue-500", desc: "生日快乐网站" },
+            { name: "guo商务", url: "https://109guo.github.io/9guo/guo.html", color: "blue-400", desc: "109guo商务" },
+            { name: "音乐ihe", url: "https://109guo.github.io/9guo/ihe.html", color: "blue-500", desc: "109guo社区" },
+            { name: "故事汇", url: "https://109guo.github.io/9guo/tgs.html", color: "blue-500", desc: "109guo听故事更新中tgs" },
             { name: "准备日记", url: "https://109guo.github.io/9guo/Yi.html", color: "blue-400", desc: "写日记模板码农" },
             { name: "游戏围棋", url: "https://109guo.github.io/9guo/wq.html", color: "blue-400", desc: "两个人单机版" },
             { name: "游戏象棋", url: "https://109guo.github.io/9guo/zgxq.html", color: "blue-400", desc: "中国象棋竞技版" },
-            { name: "古诗", url: "https://h-9e.github.io/Book/sci.html", color: "blue-400", desc: "一年级到九年级的诗" },
-            { name: "财务记录", url: "https://h-9e.github.io/h/e", color: "blue-400", desc: "2026资金明细" },
-            { name: "密码", url: "https://h-9e.github.io/Book/", color: "blue-400", desc: "密码管理" },
-            { name: "局域网文字", url: "https://h-9e.github.io/h/web.html", color: "blue-400", desc: "文件亙传" },
+            { name: "book", url: "https://109guo.github.io/9guo/book.html", color: "red-500", desc: "109guo分享" },
+
+       { name: "文字模板", url: "https://109guo.github.io/8guo/md.html", color: "dark", desc: "参考文献模板" },
+       { name: "book听言", url: "https://109guo.github.io/8guo/du.html", color: "blue-400", desc: "收集i言论" },
+       { name: "book听启", url: "https://109guo.github.io/8guo/q.html", color: "blue-500", desc: "感语录" },
+       { name: "文件数据库", url: "https://109guo.github.io/8guo/xz.html", color: "blue-400", desc: "在线文件 下载" },
+
+                 { name: "答题", url: "https://109guo.github.io/guo/xuexi/Quiz.html", color: "blue-500", desc: "智能题库" },
+
+            { name: "电费明细开支", url: "https://109guo.github.io/h/df.html", color: "blue-500", desc: "2025电费对比2024" },
+            { name: "计算", url: "https://109guo.github.io/h/yujs.html", color: "blue-500", desc: "语音计算器" },        
+            { name: "book听", url: "https://109guo.github.io/h/i.html", color: "blue-500", desc: "超级阅读模式" },
             { name: "时间", url: "https://109guo.github.io/h/shijb.html", color: "blue-400", desc: "全屏时钟" },
-            { name: "音樂试试听", url: "https://h-9e.github.io/music/gec.html", color: "blue-400", desc: "歌词00时间类" },
-            { name: "book", url: "https://109guo.github.io/9guo/book.html", color: "red-500", desc: "109guo分享" }
+            { name: "Book格mobi式", url: "https://109guo.github.io/h/bookmobi.html", color: "blue-500", desc: "找书名mobi类" 
+
+
+            { name: "书名txt", url: "https://h-9e.github.io/Book/txt.html", color: "dark", desc: "电脑本地文件txt格式" },
+            { name: "书名epub", url: "https://h-9e.github.io/Book/epub.html", color: "dark", desc: "电脑本地文件epub格式" },
+            { name: "书名PDF", url: "https://h-9e.github.io/Book/pdf.html", color: "dark", desc: "电脑本地文件pdf格式" },
+            { name: "书名azw3", url: "https://h-9e.github.io/Book/azw3.html", color: "dark", desc: "电脑本地文件3格式" },
+            { name: "古诗", url: "https://h-9e.github.io/Book/sci.html", color: "blue-400", desc: "一年级到九年级的诗" },
+            { name: "密码", url: "https://h-9e.github.io/Book/", color: "blue-400", desc: "密码管理" },
+
+              { name: "音乐单首", url: "https://h-9e.github.io/music/geci.html", color: "pink-500", desc: "音乐歌词000" },
+              { name: "音樂试试听", url: "https://h-9e.github.io/music/gec.html", color: "blue-400", desc: "歌词00时间类" },
+
+          { name: "数据分享he", url: "https://h-9e.github.io/he/he.html", color: "pink-500", desc: "h-9e年轻" },   
+          { name: "PC文件字搜索", url: "https://yi109he.github.io/1/", color: "dark", desc: "电脑本地文件夹里面文件文本搜索" },
+
+             { name: "财务记录", url: "https://h-9e.github.io/h/e", color: "blue-400", desc: "2026资金明细" },
+            { name: "局域网文字", url: "https://h-9e.github.io/h/web.html", color: "blue-400", desc: "文件亙传" },
+
+         { name: "音乐生日曲", url: "https://h-9e.github.io/music/Happy.html", color: "blue-500", desc: "生日快乐网站" },
+
+            { name: "怡✨H", url: "http://qyih.ysepan.com/", color: "blue-400", desc: "私人定制网盘" },
+            { name: "懿 官网", url: "http://wei1.ysepan.com/", color: "blue-500", desc: "私人定制网盘" }
         ];
 
         // 初始化页面
