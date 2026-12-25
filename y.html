@@ -6,22 +6,33 @@
     <title>He书签</title>
     <link rel="icon" type="image/x-icon" href="https://gitee.com/yhe3/yi/raw/master/w/he.ico">
     <link rel="apple-touch-icon" href="https://gitee.com/yhe3/yi/raw/master/w/he.ico">
-    <!-- 引入Tailwind CSS -->
+    <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- 自定义配置 -->
+    <!-- 自定义配置：赛博朋克配色 -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#165DFF',
-                        secondary: '#165DFF',
-                        dark: '#165DFF',
-                        light: '#F2F3F5',
+                        primary: '#00f0ff',
+                        secondary: '#ff00d4',
+                        dark: '#0a0c1a',
+                        light: '#1a1f2e',
+                        neon: '#00f0ff',
+                        cyber: '#ff00d4',
+                        grid: '#2a3142',
                     },
                     fontFamily: {
                         inter: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['monospace', 'Courier New'],
+                    },
+                    boxShadow: {
+                        'neon': '0 0 8px #00f0ff, 0 0 20px #00f0ff40',
+                        'cyber': '0 0 8px #ff00d4, 0 0 20px #ff00d440',
+                        'card': '0 8px 32px rgba(0, 240, 255, 0.15)',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px)",
                     },
                 }
             }
@@ -33,38 +44,143 @@
             .content-auto {
                 content-visibility: auto;
             }
+            /* 书签卡片：科技感玻璃+霓虹描边 */
             .bookmark-card {
-                @apply bg-white/80 backdrop-blur-md rounded-xl p-4 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-200/60 flex flex-col justify-center min-h-[110px];
+                @apply bg-dark/70 backdrop-blur-xl rounded-xl p-4 shadow-lg hover:shadow-neon transition-all duration-300 hover:-translate-y-1 border border-primary/30 hover:border-primary flex flex-col justify-center min-h-[110px] relative overflow-hidden;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 240, 255, 0.2), inset 0 0 20px rgba(0, 240, 255, 0.05);
             }
+            .bookmark-card:hover {
+                box-shadow: 0 0 15px #00f0ff, 0 0 30px #00f0ff40, inset 0 0 20px #00f0ff20;
+                border-color: #00f0ff;
+                background: rgba(10, 12, 26, 0.9);
+            }
+            .bookmark-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, #00f0ff, #ff00d4, transparent);
+                opacity: 0.6;
+            }
+            .bookmark-card::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: 40px;
+                height: 40px;
+                background: radial-gradient(circle at 100% 100%, #00f0ff20, transparent 70%);
+                border-radius: 0 0 12px 0;
+                pointer-events: none;
+            }
+            /* 搜索框科技感 */
             .search-input {
-                @apply w-full py-3.5 px-6 rounded-full bg-white/85 backdrop-blur-md border border-gray-200/60 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300 placeholder:text-gray-500 text-dark pr-14 shadow-sm;
+                @apply w-full py-3.5 px-6 rounded-full bg-dark/80 backdrop-blur-xl border border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/70 focus:border-primary transition-all duration-300 placeholder:text-gray-400 text-gray-100 pr-14 shadow-sm;
+                box-shadow: 0 0 10px rgba(0, 240, 255, 0.1), inset 0 0 10px rgba(0, 0, 0, 0.8);
+                letter-spacing: 0.5px;
+            }
+            .search-input:focus {
+                box-shadow: 0 0 20px #00f0ff40, 0 0 0 1px #00f0ff, inset 0 0 20px #00f0ff20;
             }
             .search-highlight {
-                @apply bg-yellow-100 text-primary font-medium rounded px-0.5;
+                @apply bg-neon/30 text-primary font-medium rounded px-0.5;
+                text-shadow: 0 0 5px #00f0ff;
+                font-weight: 600;
+                padding: 0 2px;
+                border-radius: 3px;
+                background: rgba(0, 240, 255, 0.25);
+                box-shadow: 0 0 8px #00f0ff40;
+            }
+            /* 霓虹文字 */
+            .neon-text {
+                text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff80, 0 0 20px #00f0ff40;
+            }
+            .cyber-text {
+                text-shadow: 0 0 5px #ff00d4, 0 0 10px #ff00d480;
+            }
+            /* 网格背景层 */
+            .cyber-grid {
+                background-image: 
+                    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+                background-size: 40px 40px;
+            }
+            /* 光晕动画 */
+            .glow-pulse {
+                animation: pulse-glow 3s infinite alternate;
+            }
+            @keyframes pulse-glow {
+                0% { opacity: 0.3; filter: blur(20px); }
+                100% { opacity: 0.7; filter: blur(30px); }
+            }
+            /* 卡片名字霓虹悬停 */
+            .group:hover .group-hover\:text-neon {
+                color: #00f0ff;
+                text-shadow: 0 0 8px #00f0ff, 0 0 15px #00f0ff80;
+            }
+            /* 滚动条美化 */
+            ::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #0a0c1a;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #00f0ff40;
+                border-radius: 10px;
+                border: 1px solid #00f0ff30;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #00f0ff80;
             }
         }
     </style>
 </head>
-<body class="font-inter min-h-screen w-screen flex flex-col bg-gradient-to-br from-light via-gray-100 to-gray-200 bg-fixed overflow-x-hidden p-4 md:p-6 lg:p-8">
+<body class="font-inter min-h-screen w-screen flex flex-col bg-dark bg-fixed overflow-x-hidden p-4 md:p-6 lg:p-8 relative">
 
-    <!-- 顶部搜索区域：全屏宽度内居中，放大搜索框 -->
+    <!-- 科技感动态背景层 -->
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+        <!-- 深色渐变底色 -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0a0c1a] via-[#0f1322] to-[#0a0c1a]"></div>
+        <!-- 网格线 -->
+        <div class="absolute inset-0 cyber-grid opacity-30"></div>
+        <!-- 漂浮光晕粒子（用JS绘制canvas更炫，这里用纯CSS模拟光斑） -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[100px] glow-pulse"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-[100px] glow-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-2/3 w-64 h-64 bg-primary/5 rounded-full blur-[80px] glow-pulse" style="animation-delay: 2s;"></div>
+        <!-- 扫描线效果 -->
+        <div class="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(0,240,255,0.03)_2px,rgba(0,240,255,0.03)_4px)]"></div>
+    </div>
+
+    <!-- 顶部搜索区域：全屏宽度内居中，放大搜索框，科技感 -->
     <div class="w-full max-w-5xl mx-auto relative mb-6 z-20 sticky top-4">
-        <input 
-            type="text" 
-            id="searchInput" 
-            class="search-input" 
-            placeholder="搜索书签（名称 / 描述 / 网址）  按 Ctrl+K 快速聚焦"
-            autocomplete="off"
-        >
-        <!-- 清空按钮 -->
-        <button id="clearSearch" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors duration-200 hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-        </button>
+        <div class="relative">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input font-mono tracking-wider" 
+                placeholder="> 搜索书签 (名称 / 描述 / 网址)   [ Ctrl+K 快速聚焦 ]"
+                autocomplete="off"
+            >
+            <!-- 清空按钮 -->
+            <button id="clearSearch" class="absolute right-5 top-1/2 -translate-y-1/2 text-primary/60 hover:text-primary transition-colors duration-200 hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <!-- 搜索图标装饰 -->
+            <div class="absolute right-14 top-1/2 -translate-y-1/2 text-primary/40 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </div>
         <!-- 搜索结果统计 -->
-        <div id="searchCount" class="absolute left-6 -bottom-5 text-xs text-gray-500 hidden">
-            找到 <span id="resultCount" class="font-semibold text-primary">0</span> 个结果
+        <div id="searchCount" class="absolute left-6 -bottom-6 text-xs text-primary/80 font-mono tracking-wider hidden">
+            [ 找到 <span id="resultCount" class="font-bold text-primary neon-text">0</span> 个结果 ]
         </div>
     </div>
 
@@ -74,29 +190,29 @@
         </div>
 
         <!-- 空状态提示 -->
-        <div id="emptyState" class="hidden text-center py-20 text-gray-700 w-full h-full flex flex-col items-center justify-center">
-            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gray-100 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div id="emptyState" class="hidden text-center py-20 text-gray-400 w-full h-full flex flex-col items-center justify-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-dark/60 border border-primary/30 mb-4 shadow-neon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
             </div>
-            <h3 class="text-2xl font-medium">未找到匹配的书签</h3>
-            <p class="mt-2 text-gray-500">请尝试其他关键词或添加新书签</p>
-            <button id="resetSearch" class="mt-6 px-6 py-2.5 bg-primary/10 text-primary rounded-full hover:bg-primary/20 transition-colors duration-300 text-sm font-medium">
-                清空搜索
+            <h3 class="text-2xl font-medium text-primary neon-text">未找到匹配的书签</h3>
+            <p class="mt-2 text-gray-400 font-mono text-sm">> 请尝试其他关键词或添加新书签</p>
+            <button id="resetSearch" class="mt-6 px-6 py-2.5 bg-primary/10 text-primary border border-primary/40 rounded-full hover:bg-primary/20 hover:shadow-neon transition-all duration-300 text-sm font-medium font-mono tracking-wider">
+                [ 清空搜索 ]
             </button>
         </div>
     </main>
 
-    <!-- 页脚：贴底显示 -->
-    <footer class="mt-auto py-4 text-center text-gray-500 w-full z-10 text-xs md:text-sm">
-        <p>超级书签 &copy; 2019 | 11/29体验</p>
+    <!-- 页脚：贴底显示，科技感 -->
+    <footer class="mt-auto py-4 text-center text-gray-500 w-full z-10 text-xs md:text-sm font-mono tracking-wider">
+        <p class="text-primary/40">超级书签 &copy; 2019始 | 11/29体验 <span class="text-secondary/60 ml-2">❤️Yi</span></p>
     </footer>
 
     <script>
-        // 书签数据
+        // 书签数据（保持原有数据，仅展示科技感）
         const bookmarks = [
-             { name: "音乐qhe", url: "https://109guo.github.io/9guo/qhe.html", color: "primary", desc: "109guo" },
+            { name: "音乐qhe", url: "https://109guo.github.io/9guo/qhe.html", color: "primary", desc: "109guo" },
             { name: "A图", url: "https://109guo.github.io/9guo/tu.html", color: "blue-400", desc: "图画展览馆" },
             { name: "book阅读主页", url: "https://109guo.github.io/9guo/Search.html", color: "blue-400", desc: "在线看书多格式" },
             { name: "guo商务", url: "https://109guo.github.io/9guo/guo.html", color: "blue-400", desc: "109guo商务" },
@@ -106,11 +222,11 @@
             { name: "游戏围棋", url: "https://109guo.github.io/9guo/wq.html", color: "blue-400", desc: "两个人单机版" },
             { name: "游戏象棋", url: "https://109guo.github.io/9guo/zgxq.html", color: "blue-400", desc: "中国象棋竞技版" },
             { name: "book", url: "https://109guo.github.io/9guo/book.html", color: "red-500", desc: "109guo分享" },
-       { name: "文字模板", url: "https://109guo.github.io/8guo/md.html", color: "dark", desc: "参考文献模板" },
-       { name: "book听言", url: "https://109guo.github.io/8guo/du.html", color: "blue-400", desc: "收集i言论" },
-       { name: "book听启", url: "https://109guo.github.io/8guo/q.html", color: "blue-500", desc: "感语录" },
-       { name: "文件数据库", url: "https://109guo.github.io/8guo/xz.html", color: "blue-400", desc: "在线文件 下载" },
-                 { name: "答题", url: "https://109guo.github.io/guo/xuexi/Quiz.html", color: "blue-500", desc: "智能题库" },
+            { name: "文字模板", url: "https://109guo.github.io/8guo/md.html", color: "dark", desc: "参考文献模板" },
+            { name: "book听言", url: "https://109guo.github.io/8guo/du.html", color: "blue-400", desc: "收集i言论" },
+            { name: "book听启", url: "https://109guo.github.io/8guo/q.html", color: "blue-500", desc: "感语录" },
+            { name: "文件数据库", url: "https://109guo.github.io/8guo/xz.html", color: "blue-400", desc: "在线文件 下载" },
+            { name: "答题", url: "https://109guo.github.io/guo/xuexi/Quiz.html", color: "blue-500", desc: "智能题库" },
             { name: "电费明细开支", url: "https://109guo.github.io/h/df.html", color: "blue-500", desc: "2025电费对比2024" },
             { name: "计算", url: "https://109guo.github.io/h/yujs.html", color: "blue-500", desc: "语音计算器" },        
             { name: "book听", url: "https://109guo.github.io/h/i.html", color: "blue-500", desc: "超级阅读模式" },
@@ -122,17 +238,17 @@
             { name: "书名azw3", url: "https://h-9e.github.io/Book/azw3.html", color: "dark", desc: "电脑本地文件3格式" },
             { name: "古诗", url: "https://h-9e.github.io/Book/sci.html", color: "blue-400", desc: "一年级到九年级的诗" },
             { name: "密码", url: "https://h-9e.github.io/Book/", color: "blue-400", desc: "密码管理" },
-              { name: "音乐单首", url: "https://h-9e.github.io/music/geci.html", color: "pink-500", desc: "音乐歌词000" },
-              { name: "音樂试试听", url: "https://h-9e.github.io/music/gec.html", color: "blue-400", desc: "歌词00时间类" },
-          { name: "数据分享he", url: "https://h-9e.github.io/he/he.html", color: "pink-500", desc: "h-9e年轻" },   
-          { name: "PC文件字搜索", url: "https://yi109he.github.io/1/", color: "dark", desc: "电脑本地文件夹里面文件文本搜索" },
-             { name: "财务记录", url: "https://h-9e.github.io/h/e", color: "blue-400", desc: "2026资金明细" },
+            { name: "音乐单首", url: "https://h-9e.github.io/music/geci.html", color: "pink-500", desc: "音乐歌词000" },
+            { name: "音樂试试听", url: "https://h-9e.github.io/music/gec.html", color: "blue-400", desc: "歌词00时间类" },
+            { name: "数据分享he", url: "https://h-9e.github.io/he/he.html", color: "pink-500", desc: "h-9e年轻" },   
+            { name: "PC文件字搜索", url: "https://yi109he.github.io/1/", color: "dark", desc: "电脑本地文件夹里面文件文本搜索" },
+            { name: "财务记录", url: "https://h-9e.github.io/h/e", color: "blue-400", desc: "2026资金明细" },
             { name: "局域网文字", url: "https://h-9e.github.io/h/web.html", color: "blue-400", desc: "文件亙传" },
-         { name: "音乐生日曲", url: "https://h-9e.github.io/music/Happy.html", color: "blue-500", desc: "生日快乐网站" },
+            { name: "音乐生日曲", url: "https://h-9e.github.io/music/Happy.html", color: "blue-500", desc: "生日快乐网站" },
             { name: "怡✨H", url: "http://qyih.ysepan.com/", color: "blue-400", desc: "私人定制网盘" },
             { name: "懿 官网", url: "http://wei1.ysepan.com/", color: "blue-500", desc: "私人定制网盘" }
         ];
-   
+
         // 初始化页面
         document.addEventListener('DOMContentLoaded', () => {
             const sortedBookmarks = sortBookmarksByName(bookmarks, 'asc');
@@ -245,13 +361,15 @@
                 const highlightedName = highlightKeyword(bookmark.name, searchTerm);
                 const highlightedDesc = highlightKeyword(bookmark.desc, searchTerm);
 
+                // 科技感卡片内容：增加小图标装饰（纯CSS伪元素已经在样式中，这里用内联图标暗示）
                 card.innerHTML = `
-                    <div class="flex flex-col justify-center h-full">
-                        <h3 class="font-semibold text-sm md:text-base text-dark group-hover:text-${bookmark.color} transition-colors duration-300 line-clamp-1">${highlightedName}</h3>
-                        <p class="text-gray-600 text-xs mt-1 line-clamp-2">${highlightedDesc}</p>
+                    <div class="flex flex-col justify-center h-full relative z-10">
+                        <h3 class="font-semibold text-sm md:text-base text-gray-100 group-hover:text-primary transition-colors duration-300 line-clamp-1 neon-text-hover">${highlightedName}</h3>
+                        <p class="text-gray-400 text-xs mt-1 line-clamp-2 font-mono">${highlightedDesc}</p>
                     </div>
                 `;
 
+                // 为每个卡片添加动态数据属性用于科技感颜色提示（可选）
                 container.appendChild(card);
             });
         }
@@ -282,5 +400,12 @@
             document.getElementById('bookmarkContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     </script>
+    <style>
+        /* 补充悬停文字霓虹效果 */
+        .group:hover h3 {
+            color: #00f0ff !important;
+            text-shadow: 0 0 8px #00f0ff, 0 0 15px #00f0ff80 !important;
+        }
+    </style>
 </body>
 </html>
